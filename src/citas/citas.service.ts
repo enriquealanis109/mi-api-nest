@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service.js';
 import { PacientesService } from '../pacientes/pacientes.service.js';
+import { CreateCitaDto } from './dto/create-cita.dto.js';
 
 @Injectable()
 export class CitasService {
@@ -9,15 +10,9 @@ export class CitasService {
     private readonly pacientesService: PacientesService,
   ) {}
 
-  async create(data: {
-    patientId: number;
-    doctorId: number;
-    date: Date;
-    description?: string;
-  }) {
+  async create(data: CreateCitaDto) {
     const paciente = await this.pacientesService.findOne(data.patientId);
     if (!paciente) throw new NotFoundException('El paciente no existe');
-
     return this.prisma.appointment.create({ data });
   }
 
