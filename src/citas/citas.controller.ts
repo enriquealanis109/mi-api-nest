@@ -1,10 +1,14 @@
-import { Controller, Body, Get, Post } from '@nestjs/common';
+import { Controller, Body, Get, Post, UseGuards } from '@nestjs/common';
 import { CitasService } from './citas.service.js';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOperation, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { CreateCitaDto } from './dto/create-cita.dto.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
+import { RolesGuard } from '../auth/guards/roles.guard.js';
 
 @ApiTags('Citas')
+@ApiBearerAuth()
 @Controller('citas')
+@UseGuards(JwtAuthGuard, RolesGuard)
 export class CitasController {
   constructor(private readonly citasService: CitasService) {}
 
